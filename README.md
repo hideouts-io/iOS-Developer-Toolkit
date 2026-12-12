@@ -24,7 +24,7 @@ The current interface organizes Apple-device work into 16 focused workspaces. It
 
 The screenshots use an illustrative device name, model, version, build, and UDID. They contain no real device capture, account identifier, backup, credential, or case evidence.
 
-Use the focused [documentation site](https://hideouts-io.github.io/iOS-Developer-Toolkit/) for quick start, architecture, safety, troubleshooting, release verification, contribution, and physical-device testing paths. This README remains the canonical complete feature and workspace reference.
+Use the focused [documentation site](https://hideouts-io.github.io/iOS-Developer-Toolkit/) for quick start, architecture, safety, troubleshooting, release verification, contribution, and physical-device testing paths. This README remains the canonical complete feature and workspace reference. The [project page](https://hideouts.io/apps/ios-developer-toolkit/) provides a concise app overview.
 
 ## Contents
 
@@ -47,6 +47,10 @@ Use the focused [documentation site](https://hideouts-io.github.io/iOS-Developer
   - [Sideload IPA](#sideload-ipa)
   - [Evidence Capture](#evidence-capture)
   - [Man Pages](#man-pages)
+  - [Simulators](#simulators)
+  - [Xcode Tools](#xcode-tools)
+  - [Security Analysis](#security-analysis)
+  - [Firmware](#firmware)
   - [Scope and Safety](#scope-and-safety)
   - [Eligible Action Palette](#eligible-action-palette)
   - [Session Activity and operation manifests](#session-activity-and-operation-manifests)
@@ -146,6 +150,10 @@ The README contains 22 sanitized screenshots. The six views below provide a quic
 | **Sideload IPA** | Inspect a local IPA before attempting installation | No DDI for normal install | Archive, provisioning, and signature report |
 | **Evidence Capture** | Correlate snapshots, timed streams, screenshots, crashes, and PCAP | Partial coverage without it | Timestamped case, coverage states, manifest, SHA-256 inventory |
 | **Man Pages** | Browse 59 command routes instantly and request live help on demand | No | Version-matched syntax rather than copied examples |
+| **Simulators** | Manage an explicit simulator target, apps, location, screenshots, logs, and recordings | No physical-device DDI | Separate simulator UUID and reviewed actions |
+| **Xcode Tools** | Use native CoreDevice, saved-log, sysdiagnose, Instruments, and developer-image workflows | Action-specific | Explicit Apple-tool target and original artifacts |
+| **Security Analysis** | Inspect authorized local evidence against attributable intelligence | No | Investigative leads, source provenance, and reviewable local reports |
+| **Firmware** | Fetch or inspect IPSWs and prepare a reviewed Update or Restore | No | File-, device-, and mode-bound installation plan |
 | **Scope & Safety** | Keep access and interpretation limits visible | No | Operational boundaries inside the app |
 
 ### Accessibility and keyboard-first use
@@ -422,6 +430,8 @@ Use a guided workspace or a read-oriented Command Center preset first. The exact
 - Protect or sanitize output before sharing it.
 
 ## Workspace guide
+
+**Current source:** Simulators, Xcode Tools, Security Analysis, and Firmware are implemented on `main` and are absent from the `v0.3.4` source tag. Use the [current-source setup](#clone-the-repository-and-run-the-app) for these workspaces. Their availability in the packaged `v0.3.4` application has not been revalidated.
 
 ### Home
 
@@ -779,6 +789,30 @@ The command catalog tells you what the installed client can request. Interpret i
 | Process control | Launch, signal, kill, DebugServer | Runtime-changing operations that remain constrained by Apple service authorization. |
 | Web automation | Web Inspector, CDP, WDA | Features requiring explicit device settings or a correctly signed WebDriverAgent; not arbitrary application automation by default. |
 | Restore and profile management | IPSW, erase, supervision, activation, profile installation | High-impact administrative operations requiring exact authorization, current syntax, backups, and a verified recovery plan. |
+
+### Simulators
+
+Choose a simulator explicitly in **Simulators**. Its UUID selector is separate from the physical-device picker, and its actions use Apple's installed `simctl` tools. The workspace can boot, shut down, show, or erase a selected simulator; change its appearance; list, install, launch, terminate, or remove simulator apps; and open a URL. State-changing actions retain their review and confirmation path.
+
+For location testing, set a validated coordinate or choose a local GPX track. Playback can follow recorded timestamps or a chosen fixed interval. **Stop and Clear Location** ends playback and clears the location tracked by this app; location changes made by other applications cannot be detected. Capture a PNG, open the simulator's Unified Log viewer, or save a bounded Instruments `.trace` using an installed template. These are simulator workflows, separate from physical-device acceptance.
+
+### Xcode Tools
+
+**Xcode Tools** has its own explicit CoreDevice target selector for devices returned by the installed Apple toolchain, including reachable network targets. Review that target before requesting details or app inventory, installing a device `.app`, launching an app, or opening a URL. The existing IPA workflow remains in **Sideload IPA**.
+
+The workspace can collect a saved `.logarchive` or sysdiagnose, read a selected saved log archive, open an artifact in the appropriate Apple application, and record an Instruments `.trace` with a chosen template and duration. It also exposes logging-XML export, the preferred iOS DDI, reviewed host-DDI updates, and verbatim help from installed `devicectl`, `simctl`, and `xctrace`. Availability depends on the installed Xcode version, selected target, and action prerequisites; inspect the exact operation and output rather than treating a listed action as a successful collection.
+
+### Security Analysis
+
+**Security Analysis** examines authorized local evidence: a decrypted iOS backup, unpacked sysdiagnose, an imported file or folder, or existing MVT results. Its acquisition shortcuts open the existing Backup, Evidence Capture, or external MVT workflow; selecting an evidence type does not perform an acquisition.
+
+Import JSON or supported STIX indicators, or explicitly choose **Update Selected Source** to fetch a curated public intelligence source. STIX support is limited to equality/OR expressions. Evidence stays local, and the recorded source digest identifies the intelligence bytes rather than providing a signature or a trust verdict. Review findings and their supporting artifacts, then export JSON, CSV, or HTML; **Redact private export values** is selected initially. Matches are investigative leads, and a non-detection does not establish a clean device.
+
+### Firmware
+
+**Firmware** combines an Apple firmware catalog with a local IPSW library. Select a physical target or query a recovery device, fetch the relevant catalog, and choose a download or existing IPSW. Downloads have progress, cancellation, and validated resume state. Inspect the manifest and integrity results before preparing an installation; a catalog hash comparison establishes byte consistency with that catalog, not a safety verdict.
+
+**Update — retain device data** and **Restore — erase all device data** are distinct reviewed plans bound to the selected target, IPSW, and mode. The board/build signing check uses synthetic identity values; the installer must still obtain the actual device-specific ticket. Update never silently falls back to Restore. Installation requires a fresh readiness check and explicit target/mode confirmation, and the normal close action is blocked while installation is active. The pinned firmware helpers require macOS 14 or later; the rest of the toolkit retains its documented macOS 13 floor.
 
 ### Scope and Safety
 
